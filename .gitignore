@@ -1,0 +1,25 @@
+# Local docs & planning artifacts (keep README.md tracked)
+*.md
+!README.md
+
+# DNA & local playtest artifacts
+dna/
+export-dna.ts
+scripts/verify/playtest-100.ts
+scripts/verify/verify-all.ts
+
+# Local user-supplied asset pack & extractor tools (NEVER commit)
+.krunkedbonk-assets/
+tools/extract-assets.ts
+tools/oracle-dump.ts
+
+# Build, dependencies, tooling & backups
+node_modules/
+dist/
+.venv/
+*.bak
+.vite/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
