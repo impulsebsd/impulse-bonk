@@ -108,11 +108,37 @@
 
 .kb-title-screen {
   overflow: auto;
+  box-sizing: border-box;
   padding:
     max(22px, env(safe-area-inset-top))
     max(22px, env(safe-area-inset-right))
     max(64px, calc(env(safe-area-inset-bottom) + 18px))
     max(22px, env(safe-area-inset-left));
+}
+
+/* Short desktops center a tall menu and clip IMPULSE off the top.
+   safe center keeps the wordmark in frame; extra top padding clears the edge. */
+@media (min-width: 769px) {
+  .kb-menus.is-title .kb-title-screen {
+    justify-content: safe center;
+    align-items: flex-start;
+    padding-top: max(40px, calc(env(safe-area-inset-top) + 28px));
+    scroll-padding-top: max(24px, env(safe-area-inset-top));
+  }
+
+  .kb-menus.is-title .kb-title-brand {
+    padding-top: 6px;
+  }
+
+  .kb-ui-root .kb-logo {
+    line-height: 1.05;
+    padding-top: 4px;
+  }
+
+  .kb-ui-root .kb-logo-top {
+    line-height: 1.25;
+    padding-top: 0.08em;
+  }
 }
 
 .kb-sacred {
@@ -305,6 +331,36 @@
 .kb-touch-top-pills {
   top: max(96px, calc(env(safe-area-inset-top) + 88px));
   right: max(12px, env(safe-area-inset-right));
+}
+
+/* Speed readout sits outside the thumb buttons. Portrait: above the stick,
+   left of the action column. Landscape: bottom center, inset past both clusters. */
+@media (max-width: 900px) and (min-height: 521px) {
+  body.kb-touch-active .kb-hud-kinetic {
+    left: max(12px, env(safe-area-inset-left));
+    right: auto;
+    top: auto;
+    bottom: max(228px, calc(env(safe-area-inset-bottom) + 218px));
+    transform: none;
+    align-items: flex-start;
+    max-width: calc(100vw - 210px);
+    z-index: 34;
+    pointer-events: none;
+  }
+}
+
+@media (max-height: 520px) {
+  body.kb-touch-active .kb-hud-kinetic {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    align-items: center;
+    max-width: calc(100vw - 300px);
+    z-index: 34;
+    pointer-events: none;
+  }
 }
 
 @media (max-width: 768px) and (min-height: 521px) {
